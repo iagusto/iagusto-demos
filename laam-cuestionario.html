@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuestionario técnico · LAAM Arquitectura · JF Consulting & iAgusto</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f3f5f8;color:#1f2a37}
+header{background:#1A3A5C;color:#fff;padding:22px 20px;text-align:center}
+header .brand{font-size:22px;font-weight:700;letter-spacing:.5px}
+header .brand span{color:#E87722}
+header p{margin:6px 0 0;font-size:14px;opacity:.85}
+main{max-width:820px;margin:0 auto;padding:20px}
+.intro{background:#fff;border-left:5px solid #E87722;padding:16px 18px;border-radius:8px;margin-bottom:20px;line-height:1.5}
+fieldset{background:#fff;border:none;border-radius:10px;padding:18px 18px 6px;margin:0 0 18px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+legend{background:#1A3A5C;color:#fff;padding:6px 14px;border-radius:6px;font-weight:700;font-size:15px}
+.tag{background:#E87722;color:#fff;font-size:11px;padding:2px 8px;border-radius:10px;margin-left:6px;vertical-align:middle}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input[type=text],input[type=email],input[type=tel],input[type=date],textarea,select{width:100%;padding:10px 12px;border:1px solid #cfd6df;border-radius:6px;font-size:15px;font-family:inherit}
+textarea{min-height:70px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;border-color:#E87722}
+.opts{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px}
+.opts label{display:flex;align-items:center;gap:6px;font-weight:400;margin:0}
+.hint{font-size:12px;color:#6b7785;margin-top:4px}
+button{width:100%;background:#E87722;color:#fff;border:none;padding:15px;font-size:17px;font-weight:700;border-radius:8px;cursor:pointer;margin:10px 0 30px}
+button:hover{background:#cf6514}
+footer{background:#1A3A5C;color:#fff;text-align:center;padding:18px;font-size:13px}
+footer b{color:#E87722}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">JF CONSULTING <span>·</span> IAGUSTO<span>.APP</span></div>
+  <p>Cuestionario técnico · LAAM Arquitectura S.L.</p>
+</header>
+<main>
+<div class="intro">Para cerrar el alcance y arrancar el desarrollo necesitamos estas respuestas. Las preguntas marcadas como <b>Imprescindible</b> bloquean el inicio del proyecto. Si no conoce algún dato, déjelo en blanco o indique quién puede facilitarlo.</div>
+
+<form action="https://formspree.io/f/xqenkjpv" method="POST">
+<input type="hidden" name="_subject" value="Cuestionario técnico LAAM Arquitectura">
+<input type="hidden" name="cliente" value="LAAM Arquitectura S.L.">
+
+<fieldset>
+<legend>1. Datos generales</legend>
+<label>Nombre de quien rellena</label><input type="text" name="nombre" required>
+<label>Cargo</label><input type="text" name="cargo">
+<label>Email</label><input type="email" name="email" required>
+<label>Teléfono</label><input type="tel" name="telefono">
+<label>Persona que validará las entregas y tomará decisiones</label><input type="text" name="validador">
+<label>Nº de usuarios previstos (oficina / obra)</label><input type="text" name="usuarios">
+<label>Ofimática corporativa</label>
+<div class="opts">
+<label><input type="radio" name="ofimatica" value="Microsoft 365"> Microsoft 365</label>
+<label><input type="radio" name="ofimatica" value="Google Workspace"> Google Workspace</label>
+<label><input type="radio" name="ofimatica" value="Otra"> Otra</label>
+</div>
+<label>Proveedor o responsable informático (nombre y contacto)</label><input type="text" name="informatica">
+</fieldset>
+
+<fieldset>
+<legend>2. SAGE 200 <span class="tag">Imprescindible</span></legend>
+<label>Versión exacta de SAGE 200</label><input type="text" name="sage_version"><div class="hint">Ej.: Sage 200c, Sage 200 Cloud… y número de versión</div>
+<label>Instalación</label>
+<div class="opts">
+<label><input type="radio" name="sage_instalacion" value="Servidor propio"> Servidor propio</label>
+<label><input type="radio" name="sage_instalacion" value="Nube"> Nube</label>
+<label><input type="radio" name="sage_instalacion" value="No lo sé"> No lo sé</label>
+</div>
+<label>Partner o distribuidor de Sage que les da soporte (empresa y contacto)</label><input type="text" name="sage_partner">
+<label>Módulos activos</label>
+<div class="opts">
+<label><input type="checkbox" name="sage_modulos" value="Contabilidad"> Contabilidad</label>
+<label><input type="checkbox" name="sage_modulos" value="Facturación"> Facturación</label>
+<label><input type="checkbox" name="sage_modulos" value="Compras"> Compras</label>
+<label><input type="checkbox" name="sage_modulos" value="Obras/Proyectos"> Obras / Proyectos</label>
+<label><input type="checkbox" name="sage_modulos" value="Almacén"> Almacén</label>
+<label><input type="checkbox" name="sage_modulos" value="Otros"> Otros</label>
+</div>
+<label>¿Disponen de API o acceso a la base de datos? ¿Pueden facilitar documentación y credenciales?</label><textarea name="sage_api"></textarea>
+<label>¿Es posible un entorno de pruebas (copia de la empresa)?</label>
+<div class="opts">
+<label><input type="radio" name="sage_pruebas" value="Sí"> Sí</label>
+<label><input type="radio" name="sage_pruebas" value="No"> No</label>
+<label><input type="radio" name="sage_pruebas" value="No lo sé"> No lo sé</label>
+</div>
+<label>Volumen aproximado (clientes, proveedores, proyectos activos, facturas/mes)</label><textarea name="sage_volumen"></textarea>
+<label>Integraciones existentes y formatos de importación/exportación actuales</label><textarea name="sage_integraciones"></textarea>
+<label>¿Qué datos deben ir de SAGE a las nuevas herramientas y cuáles volver a SAGE?</label><textarea name="sage_flujos"></textarea>
+</fieldset>
+
+<fieldset>
+<legend>3. Planificación de proyectos</legend>
+<label>Herramienta actual de planificación</label>
+<div class="opts">
+<label><input type="checkbox" name="plan_herramienta" value="MS Project"> MS Project</label>
+<label><input type="checkbox" name="plan_herramienta" value="Excel"> Excel</label>
+<label><input type="checkbox" name="plan_herramienta" value="Otra"> Otra</label>
+<label><input type="checkbox" name="plan_herramienta" value="Ninguna"> Ninguna</label>
+</div>
+<label>Nº de proyectos simultáneos</label><input type="text" name="plan_proyectos">
+<label>Fases tipo de un proyecto</label><textarea name="plan_fases"></textarea>
+<label>¿Quién consume la información? (dirección, jefes de proyecto, cliente final…)</label><input type="text" name="plan_roles">
+<label>¿Qué desviaciones deben generar alerta? (plazo, coste, horas…)</label><textarea name="plan_alertas"></textarea>
+<label>Frecuencia y formato de informes a dirección y cliente</label><textarea name="plan_informes"></textarea>
+</fieldset>
+
+<fieldset>
+<legend>4. Liquidaciones de obra</legend>
+<label>Proceso actual de medición y certificación, paso a paso</label><textarea name="liq_proceso"></textarea>
+<label>Nº de usuarios en obra / en oficina</label><input type="text" name="liq_usuarios">
+<label>Niveles de aprobación: quién aprueba y en qué orden</label><textarea name="liq_aprobacion"></textarea>
+<label>¿Necesitan trabajar sin conexión en obra?</label>
+<div class="opts">
+<label><input type="radio" name="liq_offline" value="Sí"> Sí</label>
+<label><input type="radio" name="liq_offline" value="No"> No</label>
+</div>
+<label>¿Firma digital necesaria? ¿De quién?</label><input type="text" name="liq_firma">
+<label>Relación con SAGE</label>
+<div class="opts">
+<label><input type="radio" name="liq_sage" value="Integración directa"> Integración directa</label>
+<label><input type="radio" name="liq_sage" value="Solo exportación"> Solo exportación</label>
+</div>
+<div class="hint">Se enviarán por email ejemplos reales de plantillas de certificación.</div>
+</fieldset>
+
+<fieldset>
+<legend>5. Asistente IA (chatbot)</legend>
+<label>¿Dónde están los documentos?</label>
+<div class="opts">
+<label><input type="checkbox" name="bot_repositorio" value="SharePoint"> SharePoint</label>
+<label><input type="checkbox" name="bot_repositorio" value="Google Drive"> Google Drive</label>
+<label><input type="checkbox" name="bot_repositorio" value="Servidor propio"> Servidor propio</label>
+<label><input type="checkbox" name="bot_repositorio" value="Otro"> Otro</label>
+</div>
+<label>Volumen y tipos de documentos (normativa, memorias, pliegos, procedimientos; PDF, Word, escaneados)</label><textarea name="bot_documentos"></textarea>
+<label>¿Hay documentación confidencial que no deba ver todo el mundo?</label><textarea name="bot_confidencial"></textarea>
+<label>Herramienta de comunicación interna</label>
+<div class="opts">
+<label><input type="radio" name="bot_canal" value="Teams"> Teams</label>
+<label><input type="radio" name="bot_canal" value="Navegador"> Navegador</label>
+<label><input type="radio" name="bot_canal" value="Otra"> Otra</label>
+</div>
+<label>5–10 preguntas reales que les gustaría hacerle</label><textarea name="bot_preguntas"></textarea>
+</fieldset>
+
+<fieldset>
+<legend>6. Automatización de procesos</legend>
+<label>Procesos repetitivos candidatos (máximo 5 en el alcance inicial)</label><textarea name="auto_procesos"></textarea>
+<label>Para cada uno: frecuencia, volumen, quién lo hace y cuánto tiempo lleva</label><textarea name="auto_detalle"></textarea>
+<label>Herramientas de origen y destino (email, SAGE, Excel…)</label><textarea name="auto_herramientas"></textarea>
+<label>Documentos a extraer por OCR (facturas, albaranes, otros)</label><textarea name="auto_ocr"></textarea>
+</fieldset>
+
+<fieldset>
+<legend>7. Infraestructura y seguridad</legend>
+<label>Preferencia de alojamiento</label>
+<div class="opts">
+<label><input type="radio" name="infra" value="Nube"> Nube</label>
+<label><input type="radio" name="infra" value="Servidor propio"> Servidor propio</label>
+<label><input type="radio" name="infra" value="Indiferente"> Indiferente</label>
+</div>
+<label>Requisitos de seguridad o protección de datos</label><textarea name="infra_seguridad"></textarea>
+<label>¿Inicio de sesión con cuentas corporativas (Microsoft/Google)?</label>
+<div class="opts">
+<label><input type="radio" name="infra_sso" value="Sí"> Sí</label>
+<label><input type="radio" name="infra_sso" value="No"> No</label>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>8. Fechas</legend>
+<label>Fecha deseada de inicio</label><input type="date" name="fecha_inicio">
+<label>Fechas clave o prioridad entre módulos</label><textarea name="prioridades"></textarea>
+</fieldset>
+
+<button type="submit">Enviar cuestionario</button>
+</form>
+</main>
+<footer>JF Consulting · <b>©S.A.® IAGUSTO</b> · Confidencial</footer>
+</body>
+</html>
