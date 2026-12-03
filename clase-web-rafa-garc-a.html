@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prepara tus herramientas para crear tu web con Claude</title>
+<style>
+  :root{--azul:#1565c0;--azul-claro:#e3f2fd;--verde:#2e7d32;--gris:#555;--borde:#cfd8dc}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f7fa;color:#222;font-size:18px;line-height:1.55}
+  .wrap{max-width:760px;margin:0 auto;padding:24px 16px 60px}
+  header{background:var(--azul);color:#fff;border-radius:16px;padding:28px 24px;margin-bottom:24px}
+  header h1{margin:0 0 8px;font-size:1.6em}
+  header p{margin:0;opacity:.95}
+  section{background:#fff;border-radius:14px;padding:22px 22px 18px;margin-bottom:18px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+  h2{margin:0 0 10px;color:var(--azul);font-size:1.25em}
+  .nota{background:var(--azul-claro);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:.95em}
+  ol,ul{padding-left:22px;margin:8px 0}
+  li{margin:4px 0}
+  label.check{display:flex;gap:12px;align-items:center;padding:12px 14px;border:2px solid var(--borde);border-radius:10px;margin:10px 0;cursor:pointer;font-weight:600}
+  label.check input{width:26px;height:26px;accent-color:var(--verde);flex-shrink:0}
+  label.check:has(input:checked){border-color:var(--verde);background:#e8f5e9}
+  .campo{margin:12px 0}
+  .campo label{display:block;font-weight:600;margin-bottom:6px}
+  input[type=text],input[type=email],input[type=tel],textarea{width:100%;padding:12px;font-size:1em;border:2px solid var(--borde);border-radius:10px;font-family:inherit}
+  textarea{min-height:90px;resize:vertical}
+  input:focus,textarea:focus{outline:none;border-color:var(--azul)}
+  .progreso{position:sticky;top:0;z-index:5;background:#fff;border-radius:12px;padding:12px 16px;margin-bottom:18px;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+  .barra{height:14px;background:#eceff1;border-radius:7px;overflow:hidden;margin-top:6px}
+  .barra div{height:100%;width:0;background:var(--verde);transition:width .3s}
+  button{width:100%;padding:18px;font-size:1.15em;font-weight:700;color:#fff;background:var(--verde);border:none;border-radius:12px;cursor:pointer}
+  button:disabled{opacity:.6;cursor:wait}
+  #mensaje{display:none;text-align:center;padding:20px;border-radius:12px;margin-top:16px;font-weight:600}
+  #mensaje.ok{display:block;background:#e8f5e9;color:var(--verde)}
+  #mensaje.error{display:block;background:#ffebee;color:#c62828}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div style="font-weight:700;margin-bottom:12px;opacity:.9">©S.A.® IAGUSTO</div>
+  <h1>🔧 Prepara tus herramientas para crear tu web con Claude</h1>
+  <p>El día de la clase haremos tu web juntos. Antes, sigue estos pasos y marca cada casilla cuando lo tengas. Si algo te atasca, escríbelo en los recuadros y lo vemos en clase. ⏱️ Unos 30–45 minutos.</p>
+</header>
+
+<div class="progreso">
+  <strong>Tu progreso: <span id="cuenta">0</span> de <span id="total">0</span> pasos hechos</strong>
+  <div class="barra"><div id="relleno"></div></div>
+</div>
+
+<form id="formulario" action="https://formspree.io/f/xqenkjpv" method="POST">
+<input type="hidden" name="_subject" value="Preparación web fontanero - checklist">
+
+<section>
+  <h2>👤 Tus datos</h2>
+  <div class="campo"><label>Tu nombre</label><input type="text" name="nombre" required></div>
+  <div class="campo"><label>Tu teléfono</label><input type="tel" name="telefono"></div>
+</section>
+
+<section>
+  <h2>1. Lo que necesitas tener</h2>
+  <ul>
+    <li>Un <strong>ordenador</strong> (con el móvil no se puede hacer bien).</li>
+    <li><strong>Internet</strong> que funcione bien.</li>
+    <li>El navegador <strong>Google Chrome</strong>. Si no lo tienes, busca en Google «descargar Chrome».</li>
+    <li>Tu <strong>móvil a mano</strong> (llegarán códigos).</li>
+  </ul>
+  <label class="check"><input type="checkbox" name="paso_ordenador_chrome" value="Hecho"> Tengo ordenador, internet y Chrome</label>
+  <div class="campo"><label>¿Alguna duda o problema?</label><textarea name="dudas_ordenador"></textarea></div>
+</section>
+
+<section>
+  <h2>2. Un correo electrónico (Gmail)</h2>
+  <ul>
+    <li>Si ya tienes Gmail, usa ese.</li>
+    <li>Si no: entra en <strong>gmail.com</strong> y pulsa «Crear cuenta».</li>
+  </ul>
+  <div class="nota">✍️ Apunta tu correo y tu contraseña en un papel. <strong>No escribas contraseñas aquí.</strong></div>
+  <label class="check"><input type="checkbox" name="paso_gmail" value="Hecho"> Tengo cuenta de Gmail</label>
+  <div class="campo"><label>Tu correo de Gmail</label><input type="email" name="email"></div>
+  <div class="campo"><label>¿Alguna duda o problema?</label><textarea name="dudas_gmail"></textarea></div>
+</section>
+
+<section>
+  <h2>3. Cuenta de Claude (la inteligencia artificial)</h2>
+  <p>Claude es quien va a escribir tu web. Tú solo le hablas, como a una persona.</p>
+  <ol>
+    <li>Entra en <strong>claude.ai</strong></li>
+    <li>Pulsa «Continuar con Google» y elige tu Gmail.</li>
+    <li>Contrata el <strong>plan Pro</strong> (de pago, mensual).</li>
+    <li>Ten la <strong>tarjeta</strong> a mano para el pago.</li>
+  </ol>
+  <label class="check"><input type="checkbox" name="paso_claude" value="Hecho"> Tengo Claude con plan Pro</label>
+  <div class="campo"><label>¿Alguna duda o problema?</label><textarea name="dudas_claude"></textarea></div>
+</section>
+
+<section>
+  <h2>4. Cuenta de GitHub (donde se guarda tu web)</h2>
+  <p>Es como un «almacén» para los archivos de tu web. Es gratis.</p>
+  <ol>
+    <li>Entra en <strong>github.com</strong></li>
+    <li>Pulsa «Sign up».</li>
+    <li>Pon tu Gmail, una contraseña y un nombre de usuario (ej.: <em>fontaneria-tunombre</em>).</li>
+    <li>Copia el código que te llegue al correo.</li>
+  </ol>
+  <label class="check"><input type="checkbox" name="paso_github" value="Hecho"> Tengo cuenta de GitHub</label>
+  <div class="campo"><label>Tu nombre de usuario de GitHub</label><input type="text" name="usuario_github"></div>
+  <div class="campo"><label>¿Alguna duda o problema?</label><textarea name="dudas_github"></textarea></div>
+</section>
+
+<section>
+  <h2>5. Cuenta de Vercel (lo que pone tu web en internet)</h2>
+  <p>Hace que cualquiera pueda ver tu web. Es gratis.</p>
+  <ol>
+    <li>Entra en <strong>vercel.com</strong></li>
+    <li>Pulsa «Sign Up» y elige «Hobby» (el gratuito).</li>
+    <li>Pulsa <strong>«Continue with GitHub»</strong> y acepta.</li>
+  </ol>
+  <label class="check"><input type="checkbox" name="paso_vercel" value="Hecho"> Tengo cuenta de Vercel (entrando con GitHub)</label>
+  <div class="campo"><label>¿Alguna duda o problema?</label><textarea name="dudas_vercel"></textarea></div>
+</section>
+
+<section>
+  <h2>6. La información de tu web</h2>
+  <p>Claude hace la web, pero <strong>los datos los pones tú</strong>. Rellena lo que puedas:</p>
+  <div class="campo"><label>Nombre del negocio</label><input type="text" name="negocio"></div>
+  <div class="campo"><label>Teléfono y WhatsApp del negocio</label><input type="text" name="telefono_negocio"></div>
+  <div class="campo"><label>Correo de contacto del negocio</label><input type="email" name="email_negocio"></div>
+  <div class="campo"><label>Zona donde trabajas (pueblos, ciudades)</label><textarea name="zona"></textarea></div>
+  <div class="campo"><label>Servicios que haces (fugas, calderas, desatascos, baños…)</label><textarea name="servicios"></textarea></div>
+  <div class="campo"><label>Horario y si haces urgencias 24 h</label><input type="text" name="horario"></div>
+  <div class="campo"><label>Webs de otros fontaneros que te gusten (pega los enlaces)</label><textarea name="webs_referencia"></textarea></div>
+  <div class="campo"><label>Opiniones de clientes (si tienes)</label><textarea name="opiniones"></textarea></div>
+  <label class="check"><input type="checkbox" name="paso_logo" value="Hecho"> Tengo mi logo en el ordenador (o no tengo logo)</label>
+  <label class="check"><input type="checkbox" name="paso_fotos" value="Hecho"> Tengo 5–10 fotos de mis trabajos en una carpeta</label>
+</section>
+
+<section>
+  <h2>📝 Notas para la clase</h2>
+  <div class="campo"><label>Escribe aquí lo que quieras: ideas, preguntas, lo que te gustaría que tuviera tu web…</label><textarea name="notas" style="min-height:140px"></textarea></div>
+</section>
+
+<section>
+  <h2>📅 El día de la clase</h2>
+  <ul>
+    <li>Enciende el ordenador <strong>10 minutos antes</strong>.</li>
+    <li>Abre en Chrome <strong>claude.ai</strong>, <strong>github.com</strong> y <strong>vercel.com</strong>.</li>
+    <li>Ten a mano el papel con las contraseñas y el móvil.</li>
+  </ul>
+</section>
+
+<button type="submit" id="enviar">✅ Enviar a César</button>
+<div id="mensaje"></div>
+</form>
+<footer style="text-align:center;margin-top:30px;color:#555">©S.A.® IAGUSTO</footer>
+</div>
+
+<script>
+  const form = document.getElementById('formulario');
+  const checks = form.querySelectorAll('input[type=checkbox]');
+  const cuenta = document.getElementById('cuenta');
+  const relleno = document.getElementById('relleno');
+  document.getElementById('total').textContent = checks.length;
+
+  function actualizar(){
+    const hechos = [...checks].filter(c => c.checked).length;
+    cuenta.textContent = hechos;
+    relleno.style.width = (hechos / checks.length * 100) + '%';
+  }
+  checks.forEach(c => c.addEventListener('change', actualizar));
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const boton = document.getElementById('enviar');
+    const msg = document.getElementById('mensaje');
+    boton.disabled = true; boton.textContent = 'Enviando…';
+    const datos = new FormData(form);
+    checks.forEach(c => { if(!c.checked) datos.append(c.name, 'Pendiente'); });
+    try {
+      const r = await fetch(form.action, { method:'POST', body:datos, headers:{ 'Accept':'application/json' } });
+      if (r.ok) {
+        msg.className = 'ok';
+        msg.textContent = '¡Enviado! César ya tiene tu información. Nos vemos en la clase 👋';
+        boton.textContent = 'Enviado ✔';
+      } else { throw new Error(); }
+    } catch {
+      msg.className = 'error';
+      msg.textContent = 'No se ha podido enviar. Revisa tu internet e inténtalo otra vez.';
+      boton.disabled = false; boton.textContent = '✅ Enviar a César';
+    }
+  });
+</script>
+</body>
+</html>
