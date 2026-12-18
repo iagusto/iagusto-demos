@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agente de voz para cobros · VIMAR · iAgusto.app</title>
+<meta name="description" content="Propuesta para VIMAR Environment: un agente de voz que llama a los clientes con facturas vencidas, siempre con el visto bueno de Gabriel, y le cuenta el resultado por Telegram.">
+<link rel="canonical" href="https://iagusto.github.io/iagusto-demos/propuesta-vimar-agente-cobros.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Agente de voz para cobros · VIMAR">
+<meta property="og:description" content="Llama a los clientes con facturas vencidas, con tu visto bueno, y te cuenta el resultado por Telegram.">
+<meta property="og:image" content="https://iagusto.github.io/iagusto-demos/preview-vimar-agente-cobros.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://iagusto.github.io/iagusto-demos/propuesta-vimar-agente-cobros.html">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="iAgusto.app">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Agente de voz para cobros · VIMAR">
+<meta name="twitter:description" content="Llama a los clientes con facturas vencidas, con tu visto bueno, y te cuenta el resultado por Telegram.">
+<meta name="twitter:image" content="https://iagusto.github.io/iagusto-demos/preview-vimar-agente-cobros.jpg">
+<meta name="theme-color" content="#1A3A5C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1A3A5C;--navy-dark:#0f2338;--navy-light:#2a5080;--orange:#E87722;--orange-light:#F4955A;--orange-pale:#FEF0E6;--ink:#1d2433;--muted:#5b6475;--line:#dfe4ec;--bg:#f5f7fa;--ok:#1d7a3a;--warn:#b26b00;--bad:#a33030}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"DM Sans",sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:16px}
+h1,h2,h3{font-family:"DM Serif Display",serif;font-weight:400;line-height:1.15;margin:0}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.top{background:var(--navy-dark);color:#fff;padding:14px 0;border-top:6px solid var(--orange)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:700;letter-spacing:.02em}.brand span{color:var(--orange)}
+.top small{color:#b9c6d8}
+.hero{background:linear-gradient(160deg,var(--navy-dark),var(--navy) 70%,var(--navy-light));color:#fff;padding:56px 0 64px}
+.hero .grid{display:grid;grid-template-columns:1.5fr 1fr;gap:36px;align-items:center}
+.eyebrow{color:var(--orange-light);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:13px;margin-bottom:14px}
+.hero h1{font-size:clamp(34px,6vw,54px)}
+.hero p.lead{font-size:18px;color:#d6dfeb;margin:18px 0 0;max-width:36em}
+.hero .meta{margin-top:22px;color:#b9c6d8;font-size:14px}
+.pricecard{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:24px}
+.pricecard .lbl{color:#b9c6d8;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.pricecard .big{font-family:"DM Serif Display",serif;font-size:42px;margin:4px 0 2px}
+.pricecard .sub{color:var(--orange-light);font-weight:700}
+.pricecard hr{border:0;border-top:1px solid rgba(255,255,255,.18);margin:16px 0}
+section{padding:56px 0}
+section.alt{background:#fff}
+.kicker{color:var(--orange);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:13px;margin-bottom:8px}
+h2{font-size:clamp(28px,4.4vw,38px);color:var(--navy);margin-bottom:14px}
+.intro{color:var(--muted);max-width:44em;margin:0 0 28px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;border-top:4px solid var(--orange)}
+.kpi .n{font-family:"DM Serif Display",serif;font-size:34px;color:var(--navy)}
+.kpi .t{color:var(--muted);font-size:14px}
+.note{background:var(--orange-pale);border-left:4px solid var(--orange);padding:14px 18px;border-radius:0 10px 10px 0;margin-top:22px;font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+section.alt .card{background:var(--bg)}
+.card .num{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;align-items:center;justify-content:center;font-weight:700;margin-bottom:12px}
+.card h3{font-size:21px;color:var(--navy);margin-bottom:8px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+.rule{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:15px}
+.rule b{color:var(--navy)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab-btn{font:inherit;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--navy);padding:10px 16px;border-radius:999px;cursor:pointer}
+.tab-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pane{display:none}.pane.active{display:block}
+.phone{max-width:460px;margin:0 auto;background:var(--navy-dark);border-radius:22px;padding:14px;box-shadow:0 18px 40px rgba(15,35,56,.25)}
+.phone .bar{color:#fff;font-weight:700;padding:6px 8px 12px;display:flex;justify-content:space-between;font-size:14px}
+.phone .bar small{color:#9fb1c8;font-weight:400}
+.chat{background:#e9eef5;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{background:#fff;border-radius:12px;padding:12px 14px;font-size:14.5px;max-width:92%;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.msg.me{align-self:flex-end;background:#dff1dc}
+.msg .who{font-weight:700;color:var(--navy);font-size:12.5px;margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em}
+.btns{display:flex;gap:8px;margin-top:10px}
+.btns span{flex:1;text-align:center;border-radius:8px;padding:8px;font-weight:700;font-size:14px;background:#eef2f8;color:var(--navy);border:1px solid var(--line)}
+.btns span.go{background:var(--orange);color:#fff;border-color:var(--orange)}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:700}
+.tag.ok{background:#e2f3e6;color:var(--ok)}.tag.warn{background:#fdf0dc;color:var(--warn)}.tag.bad{background:#f8e3e3;color:var(--bad)}
+.demo-note{text-align:center;color:var(--muted);font-size:13px;margin-top:12px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+th{background:var(--navy);color:#fff;text-align:left;padding:12px 16px;font-size:14px}
+td{padding:13px 16px;border-top:1px solid var(--line);vertical-align:top;font-size:15px}
+td.p,th.p{text-align:right;white-space:nowrap;font-weight:700}
+td small{color:var(--muted);display:block}
+.total{background:var(--navy);color:#fff;border-radius:16px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px}
+.total .lbl{color:#b9c6d8;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.total .big{font-family:"DM Serif Display",serif;font-size:40px}
+.total .sub{color:var(--orange-light);font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+.box h3{font-size:21px;color:var(--navy);margin-bottom:10px}
+.box ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px}
+.box li{margin:5px 0}
+.phase2{border:2px dashed var(--orange);background:var(--orange-pale)}
+.phase2 .price{font-family:"DM Serif Display",serif;font-size:30px;color:var(--navy)}
+.time{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;border-left:5px solid var(--orange)}
+.step .w{color:var(--orange);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:13px}
+.step h3{font-size:20px;color:var(--navy);margin:6px 0 8px}
+.step ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px}
+.team{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;gap:18px;align-items:center;max-width:620px}
+.team .logo{flex:none;width:72px;height:72px;border-radius:16px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"DM Serif Display",serif;font-size:30px}
+.team .logo span{color:var(--orange)}
+.cta{background:linear-gradient(160deg,var(--navy-dark),var(--navy));color:#fff;text-align:center}
+.cta h2{color:#fff}
+.cta p{color:#d6dfeb;max-width:40em;margin:0 auto 24px}
+.btn{display:inline-block;background:var(--orange);color:#fff;text-decoration:none;font-weight:700;padding:16px 28px;border-radius:999px;font-size:17px}
+.conds{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;text-align:left;max-width:760px;margin:0 auto 28px;font-size:14.5px;color:#d6dfeb}
+.conds div{background:rgba(255,255,255,.07);border-radius:10px;padding:12px 14px}
+footer{background:var(--navy-dark);color:#9fb1c8;padding:22px 0;font-size:13px;text-align:center;border-top:1px solid rgba(255,255,255,.1)}
+@media (max-width:900px){
+  .hero .grid,.kpis,.cards,.rules,.two,.time,.total,.conds{grid-template-columns:1fr}
+  .hero{padding:40px 0 44px}
+  section{padding:40px 0}
+  .top small{display:none}
+  td,th{padding:11px 12px}
+}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <div class="brand">©S.A.® <span>IAGUSTO</span></div>
+  <small>Propuesta para VIMAR Environment S.L.</small>
+</div></div>
+
+<header class="hero"><div class="wrap grid">
+  <div>
+    <div class="eyebrow">Propuesta · Ampliación de ORDIAPP</div>
+    <h1>Agente de voz para agilizar cobros</h1>
+    <p class="lead">Un asistente que llama por teléfono a los clientes con facturas vencidas, siempre con tu visto bueno, y te cuenta por Telegram qué ha dicho cada uno.</p>
+    <div class="meta">Para Gabriel Molero · VIMAR Environment S.L. · 18 de diciembre de 2026</div>
+  </div>
+  <div class="pricecard">
+    <div class="lbl">Fase 1 · Cobros</div>
+    <div class="big">1.500 €</div>
+    <div class="sub">implantación, precio cerrado</div>
+    <hr>
+    <div class="lbl">Cuota mensual</div>
+    <div class="big" style="font-size:32px">+100 €/mes</div>
+    <div class="sub">sobre la cuota actual de ORDIAPP</div>
+  </div>
+</div></header>
+
+<section><div class="wrap">
+  <div class="kicker">Diagnóstico</div>
+  <h2>El dinero que está en la calle</h2>
+  <p class="intro">Estos son los datos de Holded de hoy, 18 de diciembre de 2026, leídos por el mismo asistente que ya usas en Telegram.</p>
+  <div class="kpis">
+    <div class="kpi"><div class="n">404.993 €</div><div class="t">vencidos sin cobrar, en 23 facturas de venta</div></div>
+    <div class="kpi"><div class="n">131.435 €</div><div class="t">llevan más de 90 días vencidos, en 9 facturas</div></div>
+    <div class="kpi"><div class="n">223.710 €</div><div class="t">vencieron hace 30 días o menos, en 10 facturas: el momento en que una llamada es más útil</div></div>
+  </div>
+  <div class="note">Hoy reclamar depende de que alguien tenga tiempo de coger el teléfono, cliente por cliente. El asistente ya sabe qué facturas están vencidas; lo que falta es que alguien llame, con constancia y sin que se olvide ninguna.</div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="kicker">Solución</div>
+  <h2>Cómo funciona</h2>
+  <p class="intro">Sigue la misma regla que el resto del asistente: nada sale hacia un cliente sin tu botón.</p>
+  <div class="cards">
+    <div class="card"><div class="num">1</div><h3>Lista de la mañana</h3><p>Cada mañana recibes en Telegram las llamadas propuestas: cliente, factura, importe y días de retraso, con dos botones, Llamar e Ignorar.</p></div>
+    <div class="card"><div class="num">2</div><h3>La llamada</h3><p>Al pulsar Llamar, el agente telefonea al cliente, se presenta como Ana, la IA de VIMAR para asistencia de cobros, avisa de que la llamada queda registrada, recuerda la factura y pregunta la fecha prevista de pago.</p></div>
+    <div class="card"><div class="num">3</div><h3>El resultado</h3><p>Al colgar te llega un resumen: fecha de pago prometida, si no han contestado, si dicen que ya está pagada o si discuten la factura.</p></div>
+  </div>
+  <div class="rules">
+    <div class="rule"><b>Se presenta en una frase:</b> «Hola, soy Ana, la IA de VIMAR para asistencia de cobros. La llamada quedará registrada». Así cumple la normativa europea de avisar de que es una IA.</div>
+    <div class="rule"><b>No negocia ni ofrece descuentos.</b> Si el cliente discute la factura o pide hablar con una persona, le dice que le llamarás tú.</div>
+    <div class="rule"><b>Solo llama en el horario que tú marques,</b> en días laborables.</div>
+    <div class="rule"><b>Todo queda registrado</b> en ORDIAPP: a quién se llamó, cuándo, qué contestó y qué fecha de pago dio.</div>
+    <div class="rule"><b>No pide datos de pago</b> ni cobra por teléfono: solo recuerda y anota.</div>
+    <div class="rule"><b>Los datos salen de Holded.</b> Si una factura figura pendiente y en realidad está cobrada, la decides tú en la lista antes de que nadie llame.</div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="kicker">Vista previa</div>
+  <h2>Así lo verás</h2>
+  <p class="intro">Ejemplos con datos inventados.</p>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('lista',this)">1. Lista de la mañana</button>
+    <button class="tab-btn" onclick="showTab('llamada',this)">2. La llamada</button>
+    <button class="tab-btn" onclick="showTab('resumen',this)">3. El resumen</button>
+  </div>
+
+  <div id="lista" class="pane active"><div class="phone">
+    <div class="bar"><span>Asistente VIMAR</span><small>Telegram · 9:00</small></div>
+    <div class="chat">
+      <div class="msg"><div class="who">Cobros de hoy</div>Hay 3 llamadas propuestas.</div>
+      <div class="msg"><b>Cliente Ejemplo Uno S.L.</b><br>Factura F26-0001 · 9.075,00 €<br>Venció el 07/10/2026 <span class="tag bad">72 días</span>
+        <div class="btns"><span class="go">Llamar</span><span>Ignorar</span></div></div>
+      <div class="msg"><b>Cliente Ejemplo Dos S.A.</b><br>Factura F26-0002 · 3.630,00 €<br>Venció el 05/12/2026 <span class="tag warn">13 días</span>
+        <div class="btns"><span class="go">Llamar</span><span>Ignorar</span></div></div>
+      <div class="msg"><b>Cliente Ejemplo Tres S.L.</b><br>Factura F26-0003 · 18.150,00 €<br>Venció el 29/11/2026 <span class="tag warn">19 días</span>
+        <div class="btns"><span class="go">Llamar</span><span>Ignorar</span></div></div>
+    </div>
+  </div></div>
+
+  <div id="llamada" class="pane"><div class="phone">
+    <div class="bar"><span>Llamada en curso</span><small>1 min 12 s</small></div>
+    <div class="chat">
+      <div class="msg"><div class="who">Agente</div>Hola, soy Ana, la IA de VIMAR para asistencia de cobros. La llamada quedará registrada. ¿Hablo con administración?</div>
+      <div class="msg me"><div class="who">Cliente</div>Sí, dígame.</div>
+      <div class="msg"><div class="who">Agente</div>Le llamo por la factura F26-0001, de 9.075 euros, que venció el 7 de octubre. ¿Me puede decir para cuándo tienen previsto el pago?</div>
+      <div class="msg me"><div class="who">Cliente</div>La tenemos en la remesa del día 30.</div>
+      <div class="msg"><div class="who">Agente</div>Perfecto, anoto que el pago está previsto para el 30 de diciembre y se lo traslado a Gabriel. Muchas gracias y buen día.</div>
+    </div>
+  </div></div>
+
+  <div id="resumen" class="pane"><div class="phone">
+    <div class="bar"><span>Asistente VIMAR</span><small>Telegram · 10:14</small></div>
+    <div class="chat">
+      <div class="msg"><div class="who">Resultado de la llamada</div><b>Cliente Ejemplo Uno S.L.</b><br>Factura F26-0001 · 9.075,00 €<br><span class="tag ok">Promesa de pago: 30/12/2026</span><br>Habló con administración. Duración: 1 min 12 s.</div>
+      <div class="msg"><div class="who">Resultado de la llamada</div><b>Cliente Ejemplo Dos S.A.</b><br>Factura F26-0002 · 3.630,00 €<br><span class="tag warn">No contesta</span><br>Te la vuelvo a proponer mañana.</div>
+      <div class="msg"><div class="who">Resultado de la llamada</div><b>Cliente Ejemplo Tres S.L.</b><br>Factura F26-0003 · 18.150,00 €<br><span class="tag bad">Discute la factura</span><br>Dice que está rectificada. Le he dicho que le llamarás tú.</div>
+    </div>
+  </div></div>
+  <div class="demo-note">Clientes, facturas e importes de estas pantallas son ficticios.</div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="kicker">Inversión</div>
+  <h2>Fase 1 · Agente de cobros</h2>
+  <p class="intro">Precio cerrado por entregable.</p>
+  <table>
+    <tr><th>Entregable</th><th class="p">Precio</th></tr>
+    <tr><td>Conexión con Holded y propuesta diaria de llamadas<small>Qué facturas reclamar, a quién y a qué teléfono</small></td><td class="p">400 €</td></tr>
+    <tr><td>Agente de voz<small>Voz en castellano, guion, límites y avisos legales</small></td><td class="p">450 €</td></tr>
+    <tr><td>Integración con Telegram<small>Lista con botones, lanzamiento de la llamada y resumen del resultado</small></td><td class="p">350 €</td></tr>
+    <tr><td>Registro de llamadas en ORDIAPP<small>Historial por cliente y factura, con la fecha de pago prometida</small></td><td class="p">150 €</td></tr>
+    <tr><td>Pruebas, piloto con clientes reales y puesta en marcha</td><td class="p">150 €</td></tr>
+  </table>
+  <div class="total">
+    <div><div class="lbl">Implantación fase 1</div><div class="big">1.500 €</div><div class="sub">50% a la aceptación · 50% a la entrega</div></div>
+    <div><div class="lbl">Cuota mensual</div><div class="big">+100 €/mes</div><div class="sub">sobre la cuota actual: mantenimiento, ajustes del guion y adaptación a cambios de las plataformas</div></div>
+  </div>
+
+  <div class="two">
+    <div class="box">
+      <h3>Plataformas, a nombre de VIMAR</h3>
+      <ul>
+        <li>Las cuentas de voz y de telefonía se abren a nombre de VIMAR y las paga VIMAR directamente. Te acompañamos en el alta.</li>
+        <li>Plataforma de voz: plan de 22 $/mes con 275 minutos; minuto extra a 0,08 $.</li>
+        <li>Número de teléfono español: desde 1,15 $/mes. Llamadas a móvil: 0,0486 $/min; a fijo: 0,0178 $/min.</li>
+        <li>El modelo de lenguaje se factura aparte según uso.</li>
+        <li><b>Estimación: 35 a 45 $/mes</b> con unas 100 llamadas de 2 minutos.</li>
+      </ul>
+      <p style="font-size:13px;color:var(--muted);margin:12px 0 0">Precios públicos de los proveedores consultados el 18/12/2026. Los fija cada proveedor y pueden cambiar.</p>
+    </div>
+    <div class="box phase2">
+      <h3>Fase 2 · Seguimiento de ofertas por teléfono</h3>
+      <div class="price">500 €</div>
+      <p style="margin:4px 0 10px;font-weight:700;color:var(--navy)">Desarrollo, sin cuota mensual adicional</p>
+      <ul>
+        <li>El mismo agente llama para preguntar por las ofertas pendientes, también con tu botón.</li>
+        <li>Desde el 17 de octubre de 2026 las llamadas comerciales en España deben salir de un número con prefijo 400, así que esta fase lleva su propio número.</li>
+        <li>Se aborda cuando la fase 1 esté funcionando. El coste del número 400 lo fija el operador y está pendiente de confirmar.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">La oferta incluye todo junto; cualquier cambio tendrá que volver a presupuestarse en conjunto.</div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="kicker">Plan de trabajo</div>
+  <h2>Tres semanas desde la aceptación</h2>
+  <p class="intro">Plazo orientativo. Depende de que el número de teléfono esté dado de alta, que es un trámite del operador.</p>
+  <div class="time">
+    <div class="step"><div class="w">Semana 1</div><h3>Preparación</h3><ul><li>Alta de las cuentas y del número</li><li>Revisión de los teléfonos de contacto en Holded</li><li>Guion, voz y horario de llamadas</li></ul></div>
+    <div class="step"><div class="w">Semana 2</div><h3>Desarrollo</h3><ul><li>Propuesta diaria de llamadas</li><li>Agente de voz</li><li>Telegram y registro en ORDIAPP</li></ul></div>
+    <div class="step"><div class="w">Semana 3</div><h3>Piloto y entrega</h3><ul><li>Llamadas de prueba internas</li><li>Piloto con 3 a 5 clientes que tú elijas</li><li>Ajustes y puesta en marcha</li></ul></div>
+  </div>
+  <div class="two">
+    <div class="box"><h3>Qué necesitamos de VIMAR</h3><ul>
+      <li>Documentación para el número: registro de la sociedad, NIF y justificante de domicilio.</li>
+      <li>Revisar en Holded las facturas que figuran pendientes y ya están cobradas o rectificadas.</li>
+      <li>Validar el guion y la voz, y marcar el horario de llamadas.</li>
+      <li>Elegir los clientes del piloto.</li>
+    </ul></div>
+    <div class="box"><h3>Qué no incluye</h3><ul>
+      <li>Llamadas sin tu aprobación previa.</li>
+      <li>Negociación de plazos, descuentos o cobro por teléfono.</li>
+      <li>El coste de las plataformas de voz y telefonía.</li>
+      <li>El seguimiento de ofertas por teléfono, que es la fase 2.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="kicker">Equipo</div>
+  <h2>Quién lo hace</h2>
+  <div class="team">
+    <div class="logo">i<span>A</span></div>
+    <div><b style="font-size:18px;color:var(--navy)">iAgusto.app · César Moya</b><br><span style="color:var(--muted)">Dirección técnica, desarrollo, automatización con N8N, despliegue y soporte. El mismo equipo que mantiene ORDIAPP y tu asistente de Telegram.</span></div>
+  </div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+  <div class="kicker" style="color:var(--orange-light)">Condiciones</div>
+  <h2>¿Arrancamos con los cobros?</h2>
+  <p>Con tu aceptación empezamos por el alta del número, que es lo que más tarda.</p>
+  <div class="conds">
+    <div>Oferta válida 30 días desde el 18 de diciembre de 2026.</div>
+    <div>Precios sin IVA.</div>
+    <div>Pago: 50% a la aceptación y 50% a la entrega.</div>
+    <div>Cuota mensual sin permanencia, igual que la actual.</div>
+  </div>
+  <a class="btn" href="mailto:cesar@iagusto.app?subject=Propuesta%20agente%20de%20voz%20de%20cobros%20VIMAR%20-%20Acepto&body=Hola%20C%C3%A9sar%2C%0A%0AConfirmo%20la%20aceptaci%C3%B3n%20de%20la%20fase%201%20(agente%20de%20voz%20de%20cobros)%3A%201.500%20%E2%82%AC%20de%20implantaci%C3%B3n%20y%20%2B100%20%E2%82%AC%2Fmes.%0A%0AUn%20saludo%2C%0AGabriel">Acepto la propuesta → Arranquemos</a>
+</div></section>
+
+<footer><div class="wrap">©S.A.® IAGUSTO · iAgusto.app · cesar@iagusto.app</div></footer>
+
+<script>
+function showTab(id,btn){
+  document.querySelectorAll('.pane').forEach(function(p){p.classList.remove('active')});
+  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active')});
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
